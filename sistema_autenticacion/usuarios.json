@@ -1,0 +1,18 @@
+[
+    {
+        "usuario": "admin",
+        "contrasena": "1234seguro"
+    },
+    {
+        "usuario": "miguel",
+        "contrasena": "linux2026"
+    },
+    {
+        "usuario": "soporte",
+        "contrasena": "soporte123"
+    },
+    {
+        "usuario": "carlos",
+        "contrasena": "carlos2026"
+    }
+]
