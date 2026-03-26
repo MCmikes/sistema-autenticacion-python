@@ -1,12 +1,9 @@
-from sistema_logs import cargar_archivo
-import json
+import database
 
 
-
-
-def guardar_usuario(usuario):
-    with open('usuarios.json', 'w', encoding='utf-8') as archivo:
-        json.dump(usuario, archivo, indent=4, ensure_ascii=False)
+def guardar_usuario(usuario, contrasena):
+    datos = database.agregar_usuario(usuario, contrasena)
+    return datos
         
 def crear_contra():
     while True:
@@ -31,10 +28,11 @@ def crear_contra():
             print('Error: las contraseñas no coinciden. Intente nuevamente.\n')
 
 def crear_usuario(usuario):
+
     while True:
         registrar_nombre = input('Crea un nombre de usuario: ')
 
-        usuarios_existentes = [u["usuario"] for u in usuario]
+        usuarios_existentes = [u["nombre"] for u in usuario]
           
         if registrar_nombre == "":
             print('Ingrese un nombre de usuario válido\n')
@@ -47,17 +45,14 @@ def crear_usuario(usuario):
 
 def registrar_usuario():
     print('======== Bienvenido a Registrar Usuarios de Empresa S.A =========\n')
-    usuarios = cargar_archivo()
+    usuarios = database.obtener_usuarios()
 
 
     while True:
         usuario = crear_usuario(usuarios)
         contrasena = crear_contra()
-
-        datos = {"usuario": usuario, "contrasena": contrasena}
-        usuarios.append(datos)
-        
-        guardar_usuario(usuarios)
+                
+        guardar_usuario(usuario,contrasena)
         print(f"\n¡Registro exitoso!")
         print(f"Usuario: {usuario}")
         print(f"Contraseña: {'*' * len(contrasena)}")

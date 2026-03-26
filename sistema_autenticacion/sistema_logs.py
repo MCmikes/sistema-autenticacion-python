@@ -1,10 +1,11 @@
-import json
+import database
 from datetime import datetime
 
+
 def cargar_archivo():
-    with open('usuarios.json', 'r', encoding='utf-8') as archivo:
-        datos = json.load(archivo)
-        return datos
+    buscar_usuario = database.obtener_usuarios()
+    return buscar_usuario
+    
 
 def registrar_intento(usuario, exitoso):
     
@@ -14,7 +15,7 @@ def registrar_intento(usuario, exitoso):
 def verificar_credenciales(usuario, contrasena):
    
    for credenciales in cargar_archivo():
-       if credenciales["usuario"] == usuario and credenciales["contrasena"] == contrasena:
+       if credenciales["nombre"] == usuario and credenciales["contrasena"] == contrasena:
            return True
    return False
 
